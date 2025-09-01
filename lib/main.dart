@@ -1,81 +1,106 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Prelim App',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const HomePage(),
-    );
+    return MaterialApp(debugShowCheckedModeBanner: false, home: HomePage());
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  int _selectedIndex = 0; // mo track sa currently selected tab
-
-  // pages
-  static const List<Widget> _pages = <Widget>[
-    Center(child: Text('Steps in setting up the environment for Flutter/Dart application:\n1. Download the FlutterSDK\n2. Extract the downloaded file to a desired folder.\n3. Open the file and locate "bin". Open it with terminal.\n4. In terminal, the steps are as follows; pwd.\n5. do; gedit .bas .bashrc ; and go to the lowest part and insert export PATH=(path). And save.\n6. If no gedit, you can use; nano ~/.bashrc ; go to the lowest and insert the export PATH=(path), and save it. Exit out of nano and type source ~/.bashrc\n7. Now you can test if successful by typing; flutter doctor ;\n\nSteps in creating a new Flutter application:\n1. Open terminal and create a new directory; mkdir proj_folder.\n2. Then create your flutter application; flutter create proj_name ; .\n3. Once the downloading has finished type; cd proj_name ; and you can run the app with ; flutter run ; you can edit the code using ; code . ;\n4. That is all!', style: TextStyle(fontSize: 25))),
-    Center(child: Text('The difference between flutter and dart is that flutter is a UI framework and Dart is the programming language behind flutter.' , style: TextStyle(fontSize: 25))),
-  ];
-
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
+class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // AppBar
       appBar: AppBar(
-        title: const Text('Prelim App'),
+        title: Text("My App", style: TextStyle(fontSize: 24)),
         backgroundColor: Colors.blue,
-      ),
-      body: _pages[_selectedIndex], // display
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.cyan[900],
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+        actions: [
+          Tooltip(
+            message: "Search",
+            child: IconButton(icon: Icon(Icons.search), onPressed: () {}),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
+          Tooltip(
+            message: "More",
+            child: IconButton(icon: Icon(Icons.more_vert), onPressed: () {}),
           ),
         ],
-        currentIndex: _selectedIndex, 
-        selectedItemColor: Colors.white, 
-        onTap: _onItemTapped,
+      ),
+
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Asset Image
+            Image.asset('assets/ians.jpg', width: 150, height: 150),
+
+            SizedBox(height: 20),
+
+            // Network Image
+            Image.network(
+              'https://tse4.mm.bing.net/th/id/OIP.wCEudxdkFtoRDFlIVYtdbQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
+              width: 200,
+              height: 200,
+            ),
+
+            SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.edit),
+                  label: Text("Edit"),
+                ),
+                SizedBox(width: 20),
+                ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.delete),
+                  label: Text("Delete"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.teal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Tooltip(
+              message: "Settings",
+              child: IconButton(
+                icon: Icon(Icons.settings),
+                color: Colors.white,
+                onPressed: () {},
+              ),
+            ),
+            Tooltip(
+              message: "Home",
+              child: IconButton(
+                icon: Icon(Icons.home),
+                color: Colors.white,
+                onPressed: () {},
+              ),
+            ),
+            Tooltip(
+              message: "Profile",
+              child: IconButton(
+                icon: Icon(Icons.person),
+                color: Colors.white,
+                onPressed: () {},
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
